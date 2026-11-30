@@ -665,15 +665,7 @@ h2::after {
   font-weight:750;
   letter-spacing:.08em;
 }
-.news-archive { margin-top:16px; }
-.news-archive summary { display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 0;color:#b6d8ef;font-size:14px;cursor:pointer;list-style:none; }
-.news-archive summary::-webkit-details-marker { display:none; }
-.news-archive summary::after { content:"+";font-size:20px;color:#7dd3fc; }
-.news-archive[open] summary::after { content:"−"; }
-.news-archive .news-hide-label { display:none; }
-.news-archive[open] .news-show-label { display:none; }
-.news-archive[open] .news-hide-label { display:inline; }
-.news-archive summary:focus-visible { outline:2px solid #7dd3fc;outline-offset:4px;border-radius:4px; }
+.news-content > .news-row:nth-child(n+4) { display:none; }
 .news-row {
   display:grid;
   grid-template-columns:120px 1fr;
@@ -1779,6 +1771,7 @@ img[loading="lazy"] { content-visibility:auto; }
 <div id="newsArea">
 <div class="news-year">2026</div>
 <div class="news-content">
+<!-- 新しい更新履歴は一覧の先頭に追加 -->
 <div class="news-row" data-date="2026-12-01">
 <span class="date">2026-12-01</span>
 <span class="news-text">資本金を50万円から100万円に増資しました。</span>
@@ -1799,8 +1792,6 @@ img[loading="lazy"] { content-visibility:auto; }
 <span class="date">2026-09-18</span>
 <span class="news-text">Technical Lab：「ネットワーク基礎」シリーズを追加しました。</span>
       </div>
-<details class="news-archive">
-<summary><span class="news-show-label">過去の更新履歴を見る</span><span class="news-hide-label">過去の更新履歴を閉じる</span></summary>
 <div class="news-row" data-date="2026-09-16">
 <span class="date">2026-09-16</span>
 <span class="news-text">Technical Lab：その他の技術記事1件を追加しました。</span>
@@ -1841,7 +1832,6 @@ img[loading="lazy"] { content-visibility:auto; }
 <span class="date">2026-06-22</span>
 <span class="news-text">資本金50万円で、会社を設立しました。</span>
       </div>
-</details>
 </div>
 </div>
 </section>
@@ -2061,9 +2051,16 @@ document.addEventListener("keydown", event => {
   if(event.key === "Escape") toggleMenu(false);
 });
 
-/* NEW BADGE */
+/* NEWS ORDER AND NEW BADGE */
+const newsContent = document.querySelector(".news-content");
+const newsRows = Array.from(newsContent.querySelectorAll(".news-row"));
+newsRows.sort((first, second) => second.dataset.date.localeCompare(first.dataset.date));
+newsContent.prepend(...newsRows);
+if (newsRows.length) {
+  document.querySelector(".news-year").textContent = newsRows[0].dataset.date.slice(0, 4);
+}
 const today = new Date();
-document.querySelectorAll(".news-content > .news-row").forEach(row=>{
+newsRows.forEach(row=>{
   const date = row.getAttribute("data-date");
   if(!date) return;
   const diff = (today - new Date(date)) / (1000*60*60*24);
