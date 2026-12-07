@@ -652,7 +652,7 @@ footer {
   <header class="article-hero">
     <p class="eyebrow">NETWORK BASICS / 02</p>
     <h1>アクセススイッチとは？<br>役割と基本設定を実際のネットワーク構成から解説</h1>
-    <p class="lead">ネットワーク基礎シリーズ第2回。アクセススイッチは、PCやサーバ、無線APなどの端末をネットワークへ収容する、利用者に最も近い位置のスイッチです。本記事では、Stractoの検証環境で実際に使用しているCisco Catalyst 3750Gの設定を一般化・匿名化しながら、コアスイッチとの違いと基本設定を整理します。</p>
+    <p class="lead">ネットワーク基礎シリーズ第2回。アクセススイッチは、PCやサーバ、無線APなどの端末をネットワークへ収容する、利用者に最も近い位置のスイッチです。本記事では、当社の検証環境で実際に使用しているCisco Catalyst 3750Gの設定を一般化・匿名化しながら、コアスイッチとの違いと基本設定を整理します。</p>
     <div class="meta">
       <span>公開日：2026.09.18</span>
       <span>読了目安：7分</span>
@@ -686,7 +686,7 @@ footer {
 
       <section class="article-section" id="architecture">
         <h2>ネットワークの中でどこに置かれるのか</h2>
-        <p>Stractoの検証環境では、Cisco Catalyst 3750Gをエッジアクセススイッチ、Catalyst 2960Xを監視用アクセススイッチとして使用しています。上位のコアスイッチやファイアウォールと接続し、端末や各種ネットワーク機器を収容する構成です。</p>
+        <p>当社の検証環境では、Cisco Catalyst 3750Gをエッジアクセススイッチ、Catalyst 2960Xを監視用アクセススイッチとして使用しています。上位のコアスイッチやファイアウォールと接続し、端末や各種ネットワーク機器を収容する構成です。</p>
         <div class="architecture" role="img" aria-label="端末がアクセススイッチを経由してコアスイッチへ接続するネットワーク構成">
           <div class="architecture-step"><small>ENDPOINT</small><strong>PC / Server<br>Wireless AP</strong></div>
           <div class="architecture-step"><small>ACCESS</small><strong>Access Switch<br>VLAN収容</strong></div>
@@ -728,7 +728,7 @@ footer {
 
       <section class="article-section" id="access-port">
         <h2>Accessポートの設定</h2>
-        <p>PCや無線APなど、1つのVLANだけを利用する機器を接続する場合はAccessポートを使用します。Stractoの検証環境では、利用者向けポートや無線AP向けポートをVLAN 10、管理系の接続をVLAN 2へ割り当てています。</p>
+        <p>PCや無線APなど、1つのVLANだけを利用する機器を接続する場合はAccessポートを使用します。当社の検証環境では、利用者向けポートや無線AP向けポートをVLAN 10、管理系の接続をVLAN 2へ割り当てています。</p>
         <p>以下は、実機設定の構成を保ちながらインターフェース名や説明、VLAN用途を公開用に一般化した例です。</p>
         <div class="config-block">
           <div class="config-label">REAL CONFIG PATTERN — ACCESS PORT</div>
@@ -759,7 +759,7 @@ footer {
 
       <section class="article-section" id="etherchannel">
         <h2>EtherChannelで上位リンクを束ねる</h2>
-        <p>Stractoのアクセススイッチでは、コアスイッチとの接続に4本のGigabit Ethernetを使用し、それらを1つのPort-channelとして束ねています。複数の物理リンクを論理的な1本のリンクとして扱う仕組みがEtherChannelです。</p>
+        <p>当社のアクセススイッチでは、コアスイッチとの接続に4本のGigabit Ethernetを使用し、それらを1つのPort-channelとして束ねています。複数の物理リンクを論理的な1本のリンクとして扱う仕組みがEtherChannelです。</p>
         <div class="config-block">
           <div class="config-label">REAL CONFIG PATTERN — ETHERCHANNEL</div>
           <pre><code>interface Port-channel1
@@ -834,7 +834,7 @@ ntp server 192.0.2.10 prefer</code></pre>
 
       <section class="article-section" id="sources">
         <h2>記事について</h2>
-        <p>本記事は、Stractoのネットワーク検証環境の設計書およびCisco Catalyst 3750Gの実機設定ログを基に、公開可能な内容へ一般化・匿名化して構成しています。</p>
+        <p>本記事は、当社のネットワーク検証環境の設計書およびCisco Catalyst 3750Gの実機設定ログを基に、公開可能な内容へ一般化・匿名化して構成しています。</p>
         <div class="source-note">掲載しているコンフィグは、検証環境で使用しているVLAN、Accessポート、Trunk、EtherChannel、管理VLAN、NTPなどの設定パターンを基にしつつ、IPアドレス、ホスト名、認証情報、監視先などを公開用のサンプル値へ置き換えています。検証環境固有の設定は、そのまま推奨構成として扱わないよう区別しています。</div>
       </section>
     </article>
