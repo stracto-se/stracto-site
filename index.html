@@ -376,11 +376,6 @@ color:inherit;
   gap:30px;
   align-items:stretch;
 }
-@media(min-width:900px){
-  .company-profile-grid{
-    grid-template-columns:1fr 1fr;
-  }
-}
 .company-profile-grid .glass{
   min-width:0;
   margin-bottom:0;
@@ -1025,6 +1020,12 @@ h2::after {
   color:#cbd5e1;
   line-height:1.9;
 }
+.representative-profile {
+  max-width:52rem;
+  margin-bottom:12px;
+}
+.representative-profile p { margin:0; }
+.representative-profile p + p { margin-top:1rem; }
 .founder-story-link {
   display:inline-flex;
   align-items:center;
@@ -1929,13 +1930,12 @@ img[loading="lazy"] { content-visibility:auto; }
 </table>
 </div><div class="glass">
 <h3>代表者プロフィール</h3>
-<p>
-      ネットワーク・セキュリティ分野を中心に、10年以上の実務経験を有する現役ITエンジニア。<br><br/>
-      企業向けネットワークの設計・構築・運用に従事し、Palo Alto Networks製品を活用したセキュリティソリューションや、
-      Prisma Accessをはじめとするクラウドセキュリティ環境の導入・運用支援など、多数のプロジェクトを経験。<br/><br/>
-      Stracto株式会社を設立し、ネットワーク・セキュリティ分野を中心に、
-      企業のITインフラを支える技術支援を提供しています。
-    </p>
+<div class="representative-profile">
+  <p>ネットワーク・セキュリティ分野を中心に、10年以上の実務経験を有する現役ITエンジニアです。</p>
+  <p>企業向けネットワークの設計・構築・運用に従事してきました。</p>
+  <p>Palo Alto Networks製品を活用したセキュリティソリューションや、Prisma Accessをはじめとするクラウドセキュリティ環境の導入・運用支援など、多数のプロジェクトを経験しています。</p>
+  <p>Stracto株式会社を設立し、ネットワーク・セキュリティ分野を中心に、企業のITインフラを支える技術支援を提供しています。</p>
+</div>
 <a class="founder-story-link" href="/stracto-founding-story-part1">Stracto創業ストーリーを読む <span aria-hidden="true">→</span></a>
 <p class="founder-story-description">現場でのつまずきと学び直し、独立を経て会社設立へ。当社の設立までの道のりと、会社に込めた思いを綴っています。</p>
 <hr style="margin:30px 0;border:none;border-top:1px solid rgba(255,255,255,0.1);"/>
