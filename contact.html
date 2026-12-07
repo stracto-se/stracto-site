@@ -714,8 +714,8 @@ footer {
   <aside class="contact-guide" aria-label="お問い合わせのご案内">
     <h2>ご相談をお待ちしています</h2>
     <p class="guide-note">ご相談内容がまだ具体的でない段階でも、お気軽にお問い合わせください。</p>
-    <div class="reply-estimate"><span>返信の目安</span><strong>通常3営業日以内</strong><span class="reply-detail">内容を確認のうえ、担当者よりご連絡します。</span></div>
-    <p class="guide-note">返信が見当たらない場合は、迷惑メールフォルダもご確認ください。</p>
+    <div class="reply-estimate"><span>返信する場合の目安</span><strong>通常3営業日以内</strong><span class="reply-detail">内容を拝見し、当社で検討を進めたいご相談に限りご連絡します。</span></div>
+    <p class="guide-note">当社からの連絡をお探しの際は、迷惑メールフォルダもご確認ください。</p>
     <a class="guide-link" href="/privacy">個人情報の取り扱いについて ↗</a>
   </aside>
   <section class="contact-card" aria-labelledby="formHeading">
@@ -893,8 +893,8 @@ const assistTemplates = {
   },
   partner: {
     subject:"ビジネスパートナーに関するお問い合わせ",
-    placeholder:"例：ネットワーク・セキュリティ案件での協業について相談したい。対応可能な領域は設計・構築。",
-    sections:["会社・事業概要","連携を希望する領域","対応可能な技術・体制","ご希望の進め方"]
+    placeholder:"例：フリーランスとしてネットワーク更改での協業を希望。設計・構築に対応できます。",
+    sections:["法人・フリーランスの別と概要","希望する協業・技術領域","得意な技術・対応可能な工程","ご希望の進め方"]
   },
   media: {
     subject:"取材・掲載に関するお問い合わせ",
@@ -1028,7 +1028,7 @@ const payload = {
       throw new Error(result?.message || "送信に失敗しました。");
     }
 
-    showFormMessage("success","お問い合わせを受け付けました。内容を確認のうえご返信いたします。");
+    showFormMessage("success","お問い合わせを受け付けました。当社で検討を進めたいご相談に限りご連絡します。");
     contactForm.reset();
 
   } catch(error){
