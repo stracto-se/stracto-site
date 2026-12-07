@@ -21,7 +21,7 @@
 <body>
 <canvas id="particles" aria-hidden="true"></canvas>
 <button class="hamburger" type="button" aria-label="メニューを開く" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav id="mobileMenu" aria-label="メインメニュー"><a href="/">HOME</a><a href="/#news">NEWS</a><a href="/#mission">MISSION</a><a href="/#business">BUSINESS</a><a href="/#company">COMPANY</a><a href="/technical_lab">TECHNICAL LAB</a><a href="/contact">CONTACT</a></nav>
+<nav id="mobileMenu" aria-label="メインメニュー"><a href="/">HOME</a><a href="/#news">NEWS</a><a href="/#business">BUSINESS</a><a href="/#company">COMPANY</a><a href="/technical_lab">TECHNICAL LAB</a><a href="/contact">CONTACT</a></nav>
 <main>
   <nav class="breadcrumb" aria-label="パンくず"><a href="/">HOME</a><span>›</span><a href="/technical_lab">TECHNICAL LAB</a><span>›</span><span>VPSで監視・ログ収集</span></nav>
   <div class="layout">
@@ -65,7 +65,7 @@ Linux ────┘                         │
     </aside>
   </div>
 </main>
-<footer><div class="footer-links"><a href="/">Home</a><a href="/#news">News</a><a href="/#mission">Mission</a><a href="/#business">Business</a><a href="/#company">Company</a><a href="/technical_lab">Technical Lab</a><a href="/contact">Contact</a></div><div class="footer-bottom">© 2026 Stracto株式会社. All Rights Reserved.</div></footer>
+<footer><div class="footer-links"><a href="/">Home</a><a href="/#news">News</a><a href="/#business">Business</a><a href="/#company">Company</a><a href="/technical_lab">Technical Lab</a><a href="/contact">Contact</a></div><div class="footer-bottom">© 2026 Stracto株式会社. All Rights Reserved.</div></footer>
 <script>function initPage(){
   const button=document.querySelector('.hamburger'),menu=document.getElementById('mobileMenu');
   button.addEventListener('click',()=>{const open=menu.classList.toggle('show');button.classList.toggle('active',open);button.setAttribute('aria-expanded',String(open));});
