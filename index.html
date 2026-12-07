@@ -1131,6 +1131,7 @@ footer {
   z-index:1;
   pointer-events:none;
   mix-blend-mode:screen;
+  opacity:.52;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1216,24 +1217,25 @@ summary:focus-visible {
 }
 .hero-scroll {
   position:absolute;
-  left:clamp(36px, 5.3vw, 115px);
-  bottom:12px;
+  left:50%;
+  bottom:11px;
   z-index:4;
   display:flex;
   flex-direction:column;
-  align-items:flex-start;
-  gap:8px;
-  color:rgba(226,232,240,.62);
+  align-items:center;
+  gap:7px;
+  padding:6px 10px;
+  color:#c5d7e9;
   font-size:10px;
   font-weight:700;
   letter-spacing:.22em;
   text-decoration:none;
+  transform:translateX(-50%);
 }
 .hero-scroll::after {
   content:"";
   width:1px;
-  height:25px;
-  margin-left:15px;
+  height:22px;
   background:linear-gradient(#7dd3fc,transparent);
   animation:scrollSignal 2.2s ease-in-out infinite;
 }
@@ -1540,6 +1542,10 @@ img[loading="lazy"] { content-visibility:auto; }
 }
 
 /* Top-page hero and shortcuts */
+:root {
+  --hero-gutter:clamp(24px, 5.3vw, 115px);
+  --hero-content-width:1200px;
+}
 .hero {
   position:relative;
   isolation:isolate;
@@ -1564,7 +1570,7 @@ img[loading="lazy"] { content-visibility:auto; }
   z-index:3;
   box-sizing:border-box;
   width:min(54%, 850px);
-  margin-left:clamp(36px, 5.3vw, 115px);
+  margin-left:max(var(--hero-gutter), calc((100% - var(--hero-content-width)) / 2));
   padding-top:clamp(45px, 8.2svh, 92px);
 }
 .hero-principle {
@@ -1652,8 +1658,8 @@ img[loading="lazy"] { content-visibility:auto; }
   display:grid;
   grid-template-columns:repeat(3, minmax(0, 1fr));
   gap:16px;
-  max-width:1200px;
-  width:calc(100% - 72px);
+  max-width:var(--hero-content-width);
+  width:calc(100% - var(--hero-gutter) - var(--hero-gutter));
   margin:0 auto;
   scroll-margin-top:20px;
 }
@@ -1713,16 +1719,6 @@ img[loading="lazy"] { content-visibility:auto; }
   font-size:15px;
   line-height:1.85;
 }
-.hero-feature-word {
-  position:absolute;
-  right:-6px;
-  bottom:-9px;
-  color:rgba(125,211,252,.055);
-  font-size:29px;
-  font-weight:800;
-  letter-spacing:.06em;
-  white-space:nowrap;
-}
 .hero-overview-arrow {
   position:absolute;
   right:20px;
@@ -1731,7 +1727,7 @@ img[loading="lazy"] { content-visibility:auto; }
   color:#93d8ff;
 }
 @media (min-width:901px) {
-  .hero-overview + main { padding-top:68px; }
+  .hero-overview + main { padding-top:56px; }
 }
 @media (max-width:900px) {
   .hero {
@@ -1744,11 +1740,11 @@ img[loading="lazy"] { content-visibility:auto; }
   .hero picture {
     position:relative;
     inset:auto;
-    height:clamp(225px, 36svh, 330px);
+    height:clamp(215px, 33svh, 305px);
     mask-image:linear-gradient(to bottom, #000 78%, transparent);
   }
   .hero-wave-canvas {
-    opacity:.54;
+    opacity:.46;
     mask-image:linear-gradient(to bottom, #000 25%, transparent 55%);
   }
   .hero-copy {
@@ -1836,28 +1832,25 @@ img[loading="lazy"] { content-visibility:auto; }
     <a class="hero-business" href="#business">事業紹介を見る</a>
   </div>
 </div>
-<a class="hero-scroll" href="#hero-overview">SCROLL</a>
+<a class="hero-scroll" href="#hero-overview" aria-label="SCROLL — 事業・AI・Technical Labの案内へ">SCROLL</a>
 </div>
 <nav class="hero-overview" id="hero-overview" aria-label="主要な事業と取り組み">
   <a class="hero-feature" href="#business">
     <span class="hero-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="m14.2 9.8 5.3-5.3M16 4.5h3.5V8"/></svg></span>
     <strong>事業・技術支援</strong>
     <p>企業ネットワーク、セキュリティ・SASE、ITインフラの設計・構築・運用を支援します。</p>
-    <span class="hero-feature-word" aria-hidden="true">BUSINESS</span>
     <span class="hero-overview-arrow" aria-hidden="true">→</span>
   </a>
   <a class="hero-feature" href="#knowledge">
     <span class="hero-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-8 12h7l-1 8 8-12h-7l1-8Z"/></svg></span>
     <strong>AIへの取り組み</strong>
     <p>社内業務やナレッジの活用、運用支援にAIを取り入れています。</p>
-    <span class="hero-feature-word" aria-hidden="true">AI</span>
     <span class="hero-overview-arrow" aria-hidden="true">→</span>
   </a>
   <a class="hero-feature" href="/technical_lab">
     <span class="hero-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V9m8 9V5m8 13v-7M2 18h20"/><circle cx="4" cy="7" r="2"/><circle cx="12" cy="3" r="2"/><circle cx="20" cy="9" r="2"/></svg></span>
     <strong>Technical Lab</strong>
     <p>ネットワークやセキュリティ、AI活用の知見を技術記事として公開しています。</p>
-    <span class="hero-feature-word" aria-hidden="true">LAB</span>
     <span class="hero-overview-arrow" aria-hidden="true">→</span>
   </a>
 </nav>
