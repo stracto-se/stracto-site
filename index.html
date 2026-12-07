@@ -1217,50 +1217,7 @@ summary:focus-visible {
 }
 main { max-width:1040px; padding-top:34px; }
 section { scroll-margin-top:24px; }
-.section-guide {
-  display:grid;
-  grid-template-columns:auto repeat(4,1fr);
-  align-items:stretch;
-  margin:0 0 88px;
-  border:1px solid rgba(125,211,252,.14);
-  border-radius:14px;
-  overflow:hidden;
-  background:rgba(10,15,31,.58);
-  backdrop-filter:blur(12px);
-}
-.section-guide-label {
-  display:flex;
-  align-items:center;
-  padding:17px 20px;
-  color:#7dd3fc;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.18em;
-  border-right:1px solid rgba(125,211,252,.12);
-}
-.section-guide a {
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:2px;
-  min-width:0;
-  padding:13px 15px;
-  border-right:1px solid rgba(125,211,252,.1);
-  color:#dbe7f3;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.04em;
-  text-decoration:none;
-  transition:background .2s ease,color .2s ease;
-}
-.section-guide a:last-child { border-right:0; }
-.section-guide a:hover { color:#7dd3fc; background:rgba(56,189,248,.06); }
-.section-guide small {
-  color:#4f7390;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:.12em;
-}
+#news { margin-top:0; }
 main > section,
 .business-knowledge-grid > section { position:relative; }
 main > section::before,
@@ -1327,17 +1284,8 @@ h2 { letter-spacing:.035em; }
 .closing-contact a:hover { color:#e0f2fe; }
 img[loading="lazy"] { content-visibility:auto; }
 
-@media(max-width:850px) {
-  .section-guide { grid-template-columns:repeat(2,1fr); }
-  .section-guide-label { grid-column:1/-1; border-right:0; border-bottom:1px solid rgba(125,211,252,.12); }
-  .section-guide a:nth-child(odd) { border-right:0; }
-  .section-guide a:nth-last-child(-n+2) { border-top:1px solid rgba(125,211,252,.1); }
-}
 @media(max-width:600px) {
   main { padding-top:26px; }
-  .section-guide { grid-template-columns:1fr 1fr; margin-bottom:68px; }
-  .section-guide-label { grid-column:1/-1; }
-  .section-guide a { min-height:48px; }
   main > section::before,
   .business-knowledge-grid > section::before { display:none; }
   .closing-contact { align-items:flex-start; flex-direction:column; }
@@ -1780,6 +1728,7 @@ img[loading="lazy"] { content-visibility:auto; }
 <a href="/">HOME</a>
 <a href="#news">NEWS</a>
 <a href="#business">BUSINESS</a>
+<a href="#achievements">ACHIEVEMENTS</a>
 <a href="#company">COMPANY</a>
 <a href="/technical_lab">TECHNICAL LAB</a>
 <a href="#security">SECURITY</a>
@@ -1824,13 +1773,6 @@ img[loading="lazy"] { content-visibility:auto; }
   </a>
 </nav>
 <main id="main-content">
-<nav class="section-guide" id="page-guide" aria-label="ページ内の主要セクション">
-<span class="section-guide-label">EXPLORE STRACTO</span>
-<a href="#business"><small>01</small>BUSINESS</a>
-<a href="#achievements"><small>02</small>ACHIEVEMENTS</a>
-<a href="/technical_lab"><small>03</small>TECHNICAL LAB</a>
-<a href="#company"><small>04</small>COMPANY</a>
-</nav>
 <!-- NEWS -->
 <section id="news" data-section="UPDATE LOG">
 <h2>NEWS</h2>
