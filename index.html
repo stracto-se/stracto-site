@@ -110,9 +110,13 @@ main {
   padding:0 24px 100px;
 }
 
-/* SECTION SPACING */
-section {
-  margin-top:90px;
+/* Section spacing */
+main {
+  --section-gap:clamp(48px, 6vw, 80px);
+  --section-heading-gap:clamp(20px, 2.2vw, 28px);
+}
+main > section {
+  margin-top:var(--section-gap);
 }
 
 /* TITLE */
@@ -338,12 +342,12 @@ color:inherit;
   line-height:1.8;
 }
 
-/* BUSINESS / KNOWLEDGE（PCは横並び、スマホは縦並び） */
+/* Business and AI sections */
 .business-knowledge-grid{
   display:grid;
   grid-template-columns:1fr;
-  gap:30px;
-  margin-top:90px;
+  gap:var(--section-gap);
+  margin-top:var(--section-gap);
   align-items:stretch;
 }
 .business-knowledge-grid section{
@@ -370,7 +374,7 @@ color:inherit;
   display:grid;
   grid-template-columns:1fr;
   gap:30px;
-  align-items:start;
+  align-items:stretch;
 }
 @media(min-width:900px){
   .company-profile-grid{
@@ -378,8 +382,8 @@ color:inherit;
   }
 }
 .company-profile-grid .glass{
+  min-width:0;
   margin-bottom:0;
-  height:100%;
 }
 
 /* ==============================
@@ -544,9 +548,6 @@ h2::after {
 }
 
 /* BUSINESS / KNOWLEDGE */
-.business-knowledge-grid {
-  gap:20px;
-}
 .business-knowledge-grid .glass {
   padding:30px;
 }
@@ -1232,6 +1233,10 @@ main > section::before,
   letter-spacing:.16em;
 }
 h2 { letter-spacing:.035em; }
+main > section > h2,
+.business-knowledge-grid > section > h2 {
+  margin:0 0 var(--section-heading-gap);
+}
 #newsArea,
 .glass,
 .achievement-card {
@@ -1261,7 +1266,7 @@ h2 { letter-spacing:.035em; }
   align-items:center;
   justify-content:space-between;
   gap:24px;
-  margin-top:92px;
+  margin-top:var(--section-gap);
   padding:28px 0;
   border-top:1px solid rgba(125,211,252,.15);
   border-bottom:1px solid rgba(125,211,252,.15);
@@ -1274,14 +1279,19 @@ h2 { letter-spacing:.035em; }
   font-size:17px;
 }
 .closing-contact a {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
   flex:0 0 auto;
+  min-height:44px;
   color:#7dd3fc;
   font-size:12px;
   font-weight:800;
   letter-spacing:.15em;
   text-decoration:none;
 }
-.closing-contact a:hover { color:#e0f2fe; }
+.closing-contact a:hover,
+.closing-contact a:focus-visible { color:#e0f2fe; }
 img[loading="lazy"] { content-visibility:auto; }
 
 @media(max-width:600px) {
@@ -1308,11 +1318,10 @@ img[loading="lazy"] { content-visibility:auto; }
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:16px;
 }
-.business-service-card {
+.business-service-card,
+.hero-feature {
   position:relative;
   overflow:hidden;
-  min-height:250px;
-  padding:24px 22px 22px;
   border:1px solid rgba(125,211,252,.18);
   border-radius:14px;
   background:
@@ -1321,8 +1330,17 @@ img[loading="lazy"] { content-visibility:auto; }
   box-shadow:0 18px 46px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.04);
   transition:transform .25s ease,border-color .25s ease,background .25s ease;
 }
-.business-service-card:hover {
+.business-service-card {
+  min-height:250px;
+  padding:24px 22px 22px;
+}
+.business-service-card:hover,
+.hero-feature:hover {
   transform:translateY(-4px);
+}
+.business-service-card:hover,
+.hero-feature:hover,
+.hero-feature:focus-visible {
   border-color:rgba(56,189,248,.42);
   background:
     radial-gradient(circle at 100% 0%,rgba(56,189,248,.16),transparent 36%),
@@ -1338,7 +1356,8 @@ img[loading="lazy"] { content-visibility:auto; }
   font-weight:800;
   letter-spacing:.15em;
 }
-.business-service-icon {
+.business-service-icon,
+.hero-feature-icon {
   display:grid;
   place-items:center;
   width:44px;
@@ -1350,7 +1369,8 @@ img[loading="lazy"] { content-visibility:auto; }
   background:rgba(14,165,233,.08);
   box-shadow:0 0 22px rgba(56,189,248,.08);
 }
-.business-service-icon svg {
+.business-service-icon svg,
+.hero-feature-icon svg {
   width:22px;
   height:22px;
   fill:none;
@@ -1359,7 +1379,8 @@ img[loading="lazy"] { content-visibility:auto; }
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-.business-service-card h3 {
+.business-service-card h3,
+.hero-feature strong {
   margin:0 0 13px;
   color:#f8fafc;
   font-size:18px;
@@ -1368,7 +1389,8 @@ img[loading="lazy"] { content-visibility:auto; }
 #business .business-service-card h3::before {
   display:none;
 }
-.business-service-card p {
+.business-service-card p,
+.hero-feature p {
   position:relative;
   z-index:1;
   margin:0;
@@ -1583,61 +1605,14 @@ img[loading="lazy"] { content-visibility:auto; }
   scroll-margin-top:20px;
 }
 .hero-feature {
-  position:relative;
   display:block;
   min-height:200px;
   box-sizing:border-box;
   padding:24px 44px 22px 23px;
-  overflow:hidden;
-  border:1px solid rgba(148,163,184,.18);
-  border-radius:14px;
-  background:linear-gradient(145deg, #1a2230, #11182a);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
   color:#f8fafc;
   text-decoration:none;
-  transition:transform .3s ease, border-color .3s ease, background .3s ease;
 }
-.hero-feature:hover,
-.hero-feature:focus-visible {
-  border-color:rgba(56,189,248,.5);
-  background:linear-gradient(145deg, #162938, #101729);
-}
-.hero-feature:hover { transform:translateY(-5px); }
-.hero-feature-icon {
-  display:grid;
-  place-items:center;
-  width:42px;
-  height:42px;
-  margin-bottom:18px;
-  color:#7dd3fc;
-  border:1px solid rgba(56,189,248,.32);
-  border-radius:12px;
-  background:rgba(14,165,233,.09);
-  box-shadow:0 0 24px rgba(56,189,248,.08);
-}
-.hero-feature-icon svg {
-  width:22px;
-  height:22px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.7;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.hero-feature strong {
-  display:block;
-  margin-bottom:10px;
-  font-size:18px;
-  letter-spacing:.02em;
-}
-.hero-feature p {
-  position:relative;
-  z-index:1;
-  margin:0;
-  color:#cbd5e1;
-  font-size:15px;
-  line-height:1.85;
-}
+.hero-feature strong { display:block; }
 .hero-overview-arrow {
   position:absolute;
   right:20px;
@@ -1700,15 +1675,6 @@ img[loading="lazy"] { content-visibility:auto; }
     min-height:150px;
     padding:18px 40px 16px 18px;
   }
-  .hero-feature-icon {
-    width:36px;
-    height:36px;
-    margin-bottom:12px;
-  }
-  .hero-feature p {
-    font-size:14px;
-    line-height:1.65;
-  }
 }
 @media (prefers-reduced-motion:reduce) {
   .hero-feature { transition:none; }
@@ -1754,19 +1720,19 @@ img[loading="lazy"] { content-visibility:auto; }
 </div>
 <nav class="hero-overview" id="hero-overview" aria-label="主要な事業と取り組み">
   <a class="hero-feature" href="#business">
-    <span class="hero-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="m14.2 9.8 5.3-5.3M16 4.5h3.5V8"/></svg></span>
+    <span class="hero-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m7.4 11 9.2-4M7.4 13l9.2 4"/></svg></span>
     <strong>事業・技術支援</strong>
     <p>企業ネットワーク、セキュリティ・SASE、ITインフラの設計・構築・運用を支援します。</p>
     <span class="hero-overview-arrow" aria-hidden="true">→</span>
   </a>
   <a class="hero-feature" href="#knowledge">
-    <span class="hero-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-8 12h7l-1 8 8-12h-7l1-8Z"/></svg></span>
+    <span class="hero-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3v2a3 3 0 0 0 3 3v1a4 4 0 0 0 4 4m0-18a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3v1a4 4 0 0 1-4 4M9 9h6m-6 6h6m-3-8v10"/></svg></span>
     <strong>AIへの取り組み</strong>
     <p>社内業務やナレッジの活用、運用支援にAIを取り入れています。</p>
     <span class="hero-overview-arrow" aria-hidden="true">→</span>
   </a>
   <a class="hero-feature" href="/technical_lab">
-    <span class="hero-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V9m8 9V5m8 13v-7M2 18h20"/><circle cx="4" cy="7" r="2"/><circle cx="12" cy="3" r="2"/><circle cx="20" cy="9" r="2"/></svg></span>
+    <span class="hero-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3v5l-4.5 8.2A3.2 3.2 0 0 0 7.3 21h9.4a3.2 3.2 0 0 0 2.8-4.8L15 8V3"/><path d="M8 13h8M8 3h8"/></svg></span>
     <strong>Technical Lab</strong>
     <p>ネットワークやセキュリティ、AI活用の知見を技術記事として公開しています。</p>
     <span class="hero-overview-arrow" aria-hidden="true">→</span>
