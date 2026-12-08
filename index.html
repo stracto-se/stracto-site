@@ -1382,48 +1382,30 @@ main > section > h2,
   letter-spacing:.16em;
 }
 .closing-contact {
-  display:flex;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
   align-items:center;
-  justify-content:space-between;
-  gap:24px;
-  margin-top:var(--section-gap);
-  padding:28px 0;
-  border-top:1px solid rgba(125,211,252,.15);
-  border-bottom:1px solid rgba(125,211,252,.15);
+  gap:clamp(20px,3vw,44px);
+  padding:clamp(20px,3.2vw,40px);
 }
-.closing-contact p { margin:0; color:#b8c5d4; }
-.closing-contact strong {
-  display:block;
-  margin-bottom:4px;
-  color:#f1f5f9;
-  font-size:17px;
+.closing-contact-copy {
+  max-width:50rem;
+  color:var(--rn-muted);
+  line-height:1.85;
+  line-break:strict;
 }
-.closing-contact a {
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  flex:0 0 auto;
-  min-height:44px;
-  color:#7dd3fc;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.15em;
-  text-decoration:none;
+.closing-contact-copy p { margin:0; text-wrap:pretty; }
+.closing-contact-copy p + p { margin-top:1em; }
+.closing-contact .rn-button { justify-self:start; white-space:normal; }
+@media(max-width:820px) {
+  .closing-contact { grid-template-columns:minmax(0,1fr); }
 }
-.closing-contact a:hover,
-.closing-contact a:focus-visible { color:#e0f2fe; }
 img[loading="lazy"] { content-visibility:auto; }
 
 @media(max-width:600px) {
   main { padding-top:26px; }
   main > section::before,
   .business-knowledge-grid > section::before { display:none; }
-  .closing-contact {
-    align-items:flex-start;
-    flex-direction:column;
-    gap:14px;
-    padding:22px 0;
-  }
   .footer-links { gap:12px 16px; }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -2095,10 +2077,18 @@ img[loading="lazy"] { content-visibility:auto; }
       ※各認定資格・デジタルバッジは各社の商標です。
     </p>
 </div></div></section>
-<aside class="closing-contact" id="partnership" aria-label="ビジネスパートナー募集のご案内">
-<p><strong>ビジネスパートナー募集</strong>当社は、ネットワーク、セキュリティ・SASE、ITインフラ領域で、案件連携や設計・構築・運用などの技術協力をご一緒いただける法人・フリーランスの方を募集しています。ご相談の際は、得意な技術や対応可能な工程、希望する協業形態をお聞かせください。担当者がご経験と案件要件を照らし合わせ、協業の可能性を確認します。</p>
-<a href="/contact?category=partner">協業について問い合わせる <span aria-hidden="true">→</span></a>
-</aside>
+<section id="partnership" aria-labelledby="partnership-title">
+  <h2 id="partnership-title" data-overline="PARTNERSHIP">ビジネスパートナー募集</h2>
+  <div class="closing-contact">
+    <div class="closing-contact-copy">
+      <p>当社は、ネットワーク、セキュリティ・SASE、ITインフラ領域でパートナーを募集しています。<br>
+        法人・フリーランスの方から、案件連携や設計・構築・運用の技術協力のご相談をお待ちしています。</p>
+      <p>お問い合わせの際は、得意な技術、対応可能な工程、希望する協業形態をお聞かせください。<br>
+        担当者がご経験と案件要件を照らし合わせ、協業の可能性を確認します。</p>
+    </div>
+    <a class="rn-button rn-outline" href="/contact?category=partner">協業について問い合わせる <span aria-hidden="true">→</span></a>
+  </div>
+</section>
 </div>
 </main>
 <footer>
