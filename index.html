@@ -244,32 +244,142 @@ footer {
 ============================== */
 
 /* Stracto Guide — site navigation */
-.stracto-guide-button{position:fixed;right:24px;bottom:max(24px,env(safe-area-inset-bottom));z-index:1000;display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 18px 8px 8px;border:1px solid #536a88;border-radius:999px;background:#101f35;color:#f1f6ff;font:inherit;cursor:pointer;box-shadow:0 12px 36px #0006}
-.stracto-guide-button-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#bbecff,#8dafff);color:#10223a;font-size:18px;font-weight:700}
-.stracto-guide-button-label{font-size:14px;font-weight:600;letter-spacing:.04em}
-.stracto-guide-panel{position:fixed;right:24px;bottom:92px;z-index:1001;margin:0;padding:0;width:min(420px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 116px);max-height:min(700px,calc(100dvh - 116px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #435570;border-radius:22px;background:#101d30;color:#eef4ff;box-shadow:0 24px 80px #0008;text-align:left}
-.stracto-guide-panel[hidden]{display:none}
-.stracto-guide-header{position:static;display:flex;flex-shrink:0;align-items:center;justify-content:space-between;padding:16px 18px;background:linear-gradient(120deg,#182d49,#122038);border-bottom:1px solid #33445d}
-.stracto-guide-header>div{display:flex;align-items:center;gap:10px}
-.stracto-guide-header strong{font-size:16px;letter-spacing:.025em}
-.stracto-guide-beta{padding:3px 7px;border:1px solid #667e9f;border-radius:6px;color:#c5d7f2;font-size:12px;letter-spacing:.05em}
-.stracto-guide-close{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:10px;background:#ffffff08;color:#eaf3ff;font-size:28px;cursor:pointer}
-.stracto-guide-body{overflow-y:auto;min-height:0;overscroll-behavior:contain;scrollbar-color:#536986 #101d30}
-.stracto-guide-messages{padding:20px 18px 0}
-.stracto-guide-message{width:fit-content;max-width:100%;margin-bottom:14px;padding:14px 16px;border-radius:14px;font-size:16px;line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}
-.guide-message-system{margin-right:auto;border:1px solid #34465f;background:#192a42;color:#eef4ff}
-.guide-message-user{margin-left:auto;background:#28486b;color:#f1f8ff;font-size:14px;padding:8px 13px;max-width:90%}
-.stracto-guide-options{display:grid;gap:8px;padding:2px 18px 20px}
-.stracto-guide-option{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:11px 14px;border:1px solid #405572;border-radius:11px;background:#14243a;color:#e7f1ff;font:inherit;font-size:14px;line-height:1.6;text-align:left;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s}
-.stracto-guide-option:hover{background:#243c58;border-color:#9bc7ef;color:#fff}
-.stracto-guide-option-arrow{color:#a9cbee;flex-shrink:0}
-.stracto-guide-footer{display:flex;gap:8px;flex-shrink:0;padding:10px 14px;background:#101d30;border-top:1px solid #33445d}
-.stracto-guide-home{flex:1;min-height:44px;padding:8px;border:0;border-radius:8px;background:transparent;color:#c4d4eb;font:inherit;font-size:14px;cursor:pointer}
-.stracto-guide-home:hover,.stracto-guide-close:hover{background:#ffffff10;color:#fff}
-.stracto-guide-home:disabled{opacity:.4;cursor:default}
-.stracto-guide-panel :focus-visible,.stracto-guide-button:focus-visible{outline:2px solid #9ddbff;outline-offset:-3px}
-@media(max-width:600px){.stracto-guide-button{right:16px;bottom:max(16px,env(safe-area-inset-bottom))}.stracto-guide-panel{right:16px;bottom:calc(82px + env(safe-area-inset-bottom));width:calc(100vw - 32px);max-height:calc(100vh - 106px);max-height:calc(100dvh - 106px - env(safe-area-inset-bottom));border-radius:18px}.stracto-guide-header{padding:10px 14px}}
-@media(prefers-reduced-motion:reduce){.stracto-guide-option{transition:none}}
+.stracto-guide-button {
+  position:fixed;
+  right:24px;
+  bottom:max(24px,env(safe-area-inset-bottom));
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:52px;
+  padding:7px 14px 7px 8px;
+  border:1px solid #365d80;
+  border-radius:14px;
+  background:linear-gradient(122deg,#0a1a2b,#0f3153);
+  color:#f1f7ff;
+  font:inherit;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 8px 26px #01091580;
+}
+.stracto-guide-button:hover,.stracto-guide-button[aria-expanded="true"] { border-color:#82cbff; background:#143656; }
+.stracto-guide-mark {
+  display:block;
+  flex:none;
+  width:34px;
+  height:34px;
+  border:1px solid #375f84;
+  border-radius:9px;
+}
+.stracto-guide-chevron {
+  width:7px;
+  height:7px;
+  margin:0 3px;
+  border-top:2px solid #90d8ff;
+  border-right:2px solid #90d8ff;
+  transform:rotate(-45deg) translateY(2px);
+}
+.stracto-guide-button[aria-expanded="true"] .stracto-guide-chevron { transform:rotate(135deg) translateY(2px); }
+.stracto-guide-panel {
+  box-sizing:border-box;
+  position:fixed;
+  right:24px;
+  bottom:calc(max(24px,env(safe-area-inset-bottom)) + 64px);
+  z-index:1001;
+  display:flex;
+  flex-direction:column;
+  width:min(426px,calc(100vw - 48px));
+  max-height:min(670px,calc(100vh - 110px));
+  max-height:min(670px,calc(100dvh - 110px));
+  margin:0;
+  overflow:hidden;
+  border:1px solid #365d80;
+  border-radius:18px;
+  background:#081626;
+  color:#edf5ff;
+  text-align:left;
+  box-shadow:0 16px 52px #020916ba;
+}
+.stracto-guide-panel[hidden] { display:none; }
+.stracto-guide-header {
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:12px;
+  padding:13px 16px;
+  background:linear-gradient(105deg,#0b2138 25%,#103457bb),url("/renewal-wave.jpg") right 44% / cover;
+  border-bottom:1px solid #284865;
+}
+.stracto-guide-header .stracto-guide-mark { width:42px; height:42px; }
+.stracto-guide-title { min-width:0; flex:1; line-height:1.25; }
+.stracto-guide-title strong { display:block; color:#f3f8ff; font-size:17px; }
+.stracto-guide-title small { display:block; margin-top:3px; color:#b7d4ec; font-size:11px; }
+.stracto-guide-close {
+  display:grid;
+  flex:none;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border:1px solid #416583;
+  border-radius:10px;
+  background:#071829a6;
+  color:#eaf4ff;
+  font:inherit;
+  font-size:25px;
+  cursor:pointer;
+}
+.stracto-guide-body { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-color:#527491 #081626; }
+.stracto-guide-messages { padding:16px 16px 0; }
+.stracto-guide-message { margin-bottom:13px; font-size:14px; line-height:1.65; white-space:pre-line; overflow-wrap:anywhere; }
+.guide-message-system { color:#d8e6f4; }
+.guide-message-user { padding-left:9px; border-left:2px solid #79d3ff; color:#a8ddff; font-weight:700; }
+.stracto-guide-options { display:grid; gap:6px; padding:0 16px 16px; }
+.stracto-guide-option {
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  min-height:44px;
+  padding:7px 11px;
+  border:1px solid #2c4e6b;
+  border-radius:8px;
+  background:linear-gradient(115deg,#101f31,#102942);
+  color:#e8f3ff;
+  font:inherit;
+  font-size:13px;
+  font-weight:650;
+  line-height:1.5;
+  text-align:left;
+  text-decoration:none;
+  cursor:pointer;
+}
+.stracto-guide-option:hover { border-color:#83cbff; background:#173755; color:#fff; }
+.stracto-guide-option-arrow {
+  display:grid;
+  flex:none;
+  place-items:center;
+  width:23px;
+  height:23px;
+  border-radius:50%;
+  background:#1c3d5c;
+  color:#a8deff;
+  font-size:17px;
+  line-height:1;
+}
+.stracto-guide-footer { display:flex; gap:8px; flex:none; padding:7px 16px; background:#0c1c2d; border-top:1px solid #284865; }
+.stracto-guide-home { flex:1; min-height:44px; padding:5px 6px; border:0; border-radius:8px; background:transparent; color:#c8def2; font:inherit; font-size:12px; cursor:pointer; }
+.stracto-guide-close:hover,.stracto-guide-home:not(:disabled):hover { background:#23496c; color:#fff; }
+.stracto-guide-home:disabled { color:#6f8399; cursor:default; }
+.stracto-guide-panel :focus-visible,.stracto-guide-button:focus-visible { outline:2px solid #9ddbff; outline-offset:-3px; }
+@media(max-width:850px) {
+  .stracto-guide-panel { max-height:clamp(220px,calc(100vh - 164px),670px); max-height:clamp(220px,calc(100dvh - 164px),670px); box-shadow:0 10px 28px #02091665; }
+  .stracto-guide-chevron { transform:rotate(135deg) translateY(2px); }
+  .stracto-guide-button[aria-expanded="true"] .stracto-guide-chevron { transform:rotate(-45deg) translateY(2px); }
+}
 
 /* Qualification badges */
 .cert-badge-row{
@@ -1730,14 +1840,16 @@ img[loading="lazy"] { content-visibility:auto; }
   </nav>
   <div class="rn-guide">
 <button aria-label="Stracto Guideを開く" aria-controls="stracto-guide-panel" aria-expanded="false" class="stracto-guide-button" id="stracto-guide-button" type="button">
-<span class="stracto-guide-button-icon" aria-hidden="true">S</span>
-<span class="stracto-guide-button-label">Guide</span>
+<img class="stracto-guide-mark" src="/brand-mark.png" alt="" width="34" height="34">
+<span>Stracto Guide</span>
+<span class="stracto-guide-chevron" aria-hidden="true"></span>
 </button>
 <section aria-label="Stracto Guide" class="stracto-guide-panel" hidden="" id="stracto-guide-panel">
 <header class="stracto-guide-header">
-<div>
+<img class="stracto-guide-mark" src="/brand-mark.png" alt="" width="42" height="42">
+<div class="stracto-guide-title">
 <strong>Stracto Guide</strong>
-<span class="stracto-guide-beta">BETA</span>
+<small>サイトのご案内 · BETA</small>
 </div>
 <button aria-label="閉じる" class="stracto-guide-close" id="stracto-guide-close" type="button">
       ×
@@ -2280,7 +2392,10 @@ document.addEventListener("DOMContentLoaded", () => {
     guideButton.setAttribute("aria-expanded", "true");
     guideButton.setAttribute("aria-label", "Stracto Guideを閉じる");
     if (!history.length) resetGuide(false);
-    guideClose.focus();
+    guideClose.focus({ preventScroll: true });
+    if (getComputedStyle(guidePanel).position === "static" && guidePanel.getBoundingClientRect().bottom > window.innerHeight) {
+      guideButton.scrollIntoView({ block: "start", behavior: "instant" });
+    }
   }
 
   function closeGuide(restoreFocus = true) {
@@ -2297,7 +2412,7 @@ document.addEventListener("DOMContentLoaded", () => {
     guideMessages.replaceChildren();
     if (item.userLabel) addMessage(item.userLabel, "user");
     addMessage(menuKey === "main"
-      ? "こんにちは。Stracto Guideです。\n会社・サービス・技術への取り組みをご案内します。\n\n知りたい内容を選んでください。"
+      ? "知りたい項目を選んでください。"
       : item.message, "system");
     renderOptions(item.options);
     guideBack.disabled = history.length < 2;
