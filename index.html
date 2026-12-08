@@ -376,6 +376,16 @@ footer {
 .stracto-guide-home:disabled { color:#6f8399; cursor:default; }
 .stracto-guide-panel :focus-visible,.stracto-guide-button:focus-visible { outline:2px solid #9ddbff; outline-offset:-3px; }
 @media(max-width:850px) {
+  .rn-guide {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .rn-guide .stracto-guide-button,
+  .rn-guide .stracto-guide-panel { position: static; }
+  .rn-guide .stracto-guide-panel { box-sizing: border-box; width: 100%; max-width: 420px; }
   .stracto-guide-panel { max-height:clamp(220px,calc(100vh - 164px),670px); max-height:clamp(220px,calc(100dvh - 164px),670px); box-shadow:0 10px 28px #02091665; }
   .stracto-guide-chevron { transform:rotate(135deg) translateY(2px); }
   .stracto-guide-button[aria-expanded="true"] .stracto-guide-chevron { transform:rotate(-45deg) translateY(2px); }
