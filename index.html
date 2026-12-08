@@ -1728,6 +1728,31 @@ img[loading="lazy"] { content-visibility:auto; }
    <a class="rn-feature" href="#infrastructure-support"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 3l-4 18"/></svg><strong>ITインフラ・技術支援</strong><p>技術検証、障害解析、<br>設計や運用の改善を支援します。</p><span aria-hidden="true">→</span></a>
    <a class="rn-feature" href="/technical_lab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 11 6-11 6L1 8l11-6ZM1 12l11 6 11-6M1 16l11 6 11-6"/></svg><strong>Technical Lab</strong><p>ネットワークやセキュリティなどの<br>技術検証・運用の知見を公開。</p><span aria-hidden="true">→</span></a>
   </nav>
+  <div class="rn-guide">
+<button aria-label="Stracto Guideを開く" aria-controls="stracto-guide-panel" aria-expanded="false" class="stracto-guide-button" id="stracto-guide-button" type="button">
+<span class="stracto-guide-button-icon" aria-hidden="true">S</span>
+<span class="stracto-guide-button-label">Guide</span>
+</button>
+<section aria-label="Stracto Guide" class="stracto-guide-panel" hidden="" id="stracto-guide-panel">
+<header class="stracto-guide-header">
+<div>
+<strong>Stracto Guide</strong>
+<span class="stracto-guide-beta">BETA</span>
+</div>
+<button aria-label="閉じる" class="stracto-guide-close" id="stracto-guide-close" type="button">
+      ×
+    </button>
+</header>
+<div class="stracto-guide-body" id="stracto-guide-body">
+<div aria-live="polite" aria-atomic="true" tabindex="-1" class="stracto-guide-messages" id="stracto-guide-messages"></div>
+<nav aria-label="ガイドの選択肢" class="stracto-guide-options" id="stracto-guide-options"></nav>
+</div>
+<div class="stracto-guide-footer">
+<button class="stracto-guide-home" id="stracto-guide-back" type="button" disabled>ひとつ戻る</button>
+<button class="stracto-guide-home" id="stracto-guide-home" type="button">最初のメニュー</button>
+</div>
+</section>
+  </div>
   <a class="rn-news" href="#news"><strong>NEWS</strong><time datetime="2026-12-07">2026.12.07</time><span>事業内容、ビジネスパートナー募集、AI・情報セキュリティへの取り組み、Technical Labの案内を更新しました。</span><span class="rn-news-more">すべてのお知らせ <span aria-hidden="true">→</span></span></a>
  </div>
 </div>
@@ -2338,30 +2363,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
-<!-- Stracto Guide -->
-<button aria-label="Stracto Guideを開く" aria-controls="stracto-guide-panel" aria-expanded="false" class="stracto-guide-button" id="stracto-guide-button" type="button">
-<span class="stracto-guide-button-icon" aria-hidden="true">S</span>
-<span class="stracto-guide-button-label">Guide</span>
-</button>
-<section aria-label="Stracto Guide" class="stracto-guide-panel" hidden="" id="stracto-guide-panel">
-<header class="stracto-guide-header">
-<div>
-<strong>Stracto Guide</strong>
-<span class="stracto-guide-beta">BETA</span>
-</div>
-<button aria-label="閉じる" class="stracto-guide-close" id="stracto-guide-close" type="button">
-      ×
-    </button>
-</header>
-<div class="stracto-guide-body" id="stracto-guide-body">
-<div aria-live="polite" aria-atomic="true" tabindex="-1" class="stracto-guide-messages" id="stracto-guide-messages"></div>
-<nav aria-label="ガイドの選択肢" class="stracto-guide-options" id="stracto-guide-options"></nav>
-</div>
-<div class="stracto-guide-footer">
-<button class="stracto-guide-home" id="stracto-guide-back" type="button" disabled>ひとつ戻る</button>
-<button class="stracto-guide-home" id="stracto-guide-home" type="button">最初のメニュー</button>
-</div>
-</section>
 <!-- Cloudflare Web Analytics -->
 <script data-cf-beacon='{"token": "d07a67c055d84feca93c502f58d7d8f1"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script>
 <!-- End Cloudflare Web Analytics -->
