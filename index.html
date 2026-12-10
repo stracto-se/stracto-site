@@ -492,7 +492,8 @@ color:inherit;
   gap:30px;
   align-items:stretch;
 }
-.company-profile-grid .glass{
+.company-profile-grid .glass,
+.closing-contact.glass {
   min-width:0;
   margin-bottom:0;
 }
@@ -820,22 +821,6 @@ h2::after {
 #knowledge .knowledge-card {
   isolation:isolate;
   padding:0;
-  background:
-    radial-gradient(circle at 88% 14%, rgba(56,189,248,.14), transparent 30%),
-    radial-gradient(circle at 12% 100%, rgba(37,99,235,.1), transparent 34%),
-    linear-gradient(145deg, rgba(16,24,44,.88), rgba(8,13,28,.78));
-}
-#knowledge .knowledge-card::after {
-  content:"";
-  position:absolute;
-  right:-46px;
-  bottom:-48px;
-  z-index:-1;
-  width:170px;
-  height:170px;
-  border:1px solid rgba(125,211,252,.08);
-  border-radius:50%;
-  box-shadow:0 0 0 34px rgba(56,189,248,.018), 0 0 0 68px rgba(56,189,248,.012);
 }
 .knowledge-card-head {
   position:relative;
@@ -1216,6 +1201,7 @@ footer {
   .news-row { grid-template-columns:1fr; gap:4px; }
   .business-knowledge-grid .glass,
   .company-profile-grid .glass,
+  .closing-contact.glass,
   .security-action-card { padding:24px 21px; }
   .security-action-logo-wrap { min-height:154px; }
   .footer-links { flex-wrap:wrap; }
@@ -1386,7 +1372,6 @@ main > section > h2,
   grid-template-columns:minmax(0,1fr) auto;
   align-items:center;
   gap:clamp(20px,3vw,44px);
-  padding:clamp(20px,3.2vw,40px);
 }
 .closing-contact-copy {
   max-width:50rem;
@@ -2079,7 +2064,7 @@ img[loading="lazy"] { content-visibility:auto; }
 </div></div></section>
 <section id="partnership" aria-labelledby="partnership-title">
   <h2 id="partnership-title" data-overline="PARTNERSHIP">ビジネスパートナー募集</h2>
-  <div class="closing-contact">
+  <div class="glass closing-contact">
     <div class="closing-contact-copy">
       <p>当社は、ネットワーク、セキュリティ・SASE、ITインフラ領域でパートナーを募集しています。<br>
         法人・フリーランスの方から、案件連携や設計・構築・運用の技術協力のご相談をお待ちしています。</p>
